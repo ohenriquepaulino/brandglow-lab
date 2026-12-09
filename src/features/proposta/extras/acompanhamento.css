@@ -1,0 +1,263 @@
+/* Slides do Programa de Acompanhamento (proposta do Claudio Olimpio). */
+
+/* ---------- slide 1: o programa ---------- */
+.lbc-acp .lbc-slide {
+  padding-top: 96px;
+  padding-bottom: 0;
+}
+.lbc-acp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 72px;
+}
+.lbc-acp-head .lbc-kicker {
+  margin-bottom: 18px;
+}
+.lbc-acp-head h2 {
+  font-size: 128px;
+  line-height: 0.95;
+}
+.lbc-acp-intro {
+  max-width: 560px;
+  font-size: 24px;
+  line-height: 1.5;
+  color: var(--muted);
+  padding-bottom: 12px;
+}
+
+.lbc-acp-grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 48px;
+  margin-top: 60px !important;
+}
+.lbc-acp-grid li {
+  border-top: 2px solid var(--ink);
+  padding-top: 24px;
+}
+.lbc-acp-grid small {
+  font-size: 20px;
+  color: var(--muted);
+}
+.lbc-acp-grid b {
+  display: block;
+  font-size: 29px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin: 12px 0 14px;
+}
+.lbc-acp-grid p {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.lbc-acp-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 180px;
+  background: var(--deep);
+  color: var(--deep-ink);
+  display: grid;
+  grid-template-columns: 1.15fr 0.6fr 0.85fr 1.2fr;
+  gap: 48px;
+  align-items: center;
+  padding: 0 var(--px);
+}
+.lbc-acp-bar .lab {
+  font-size: 18px;
+  color: var(--deep-muted);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.lbc-acp-bar .txt {
+  font-size: 19px;
+  line-height: 1.45;
+}
+.lbc-acp-bar .big {
+  font-family: var(--display);
+  font-size: 62px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.lbc-acp-inst {
+  border: 1.5px solid var(--deep-line);
+  border-radius: 26px;
+  padding: 16px 28px;
+}
+.lbc-acp-inst .lab {
+  margin-bottom: 2px;
+}
+.lbc-acp-inst .v {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+}
+.lbc-acp-inst .v span {
+  font-size: 19px;
+  color: var(--deep-muted);
+}
+.lbc-acp-inst .v b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1.1;
+}
+.lbc-acp-inst small {
+  font-size: 17px;
+  color: var(--deep-muted);
+}
+.lbc-acp-pay {
+  background: var(--lime);
+  color: var(--ink);
+  border-radius: 26px;
+  padding: 20px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.lbc-acp-pay small {
+  display: block;
+  font-size: 17px;
+  line-height: 1.35;
+  color: #2b2b2b;
+}
+.lbc-acp-pay .v {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+.lbc-acp-pay .v span {
+  font-size: 22px;
+  color: #3a3a3a;
+}
+.lbc-acp-pay .v b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 1;
+}
+.lbc-acp-tag {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--lime);
+  font-size: 16px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+/* ---------- slide 2: resumo do investimento ---------- */
+.lbc-acp-sum .lbc-slide {
+  padding-top: 120px;
+}
+.lbc-acp-sum h2 {
+  font-size: 128px;
+  line-height: 0.95;
+}
+.lbc-acp-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 34px;
+  margin-top: 64px;
+}
+.lbc-acp-card {
+  border: 1.5px solid var(--deep-line);
+  border-radius: 32px;
+  padding: 40px 46px;
+}
+.lbc-acp-card h3 {
+  font-size: 31px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.lbc-acp-card > p {
+  font-size: 21px;
+  color: var(--deep-muted);
+  margin-top: 10px !important;
+  line-height: 1.5;
+}
+.lbc-acp-prices {
+  display: flex;
+  align-items: flex-end;
+  gap: 44px;
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1.5px solid var(--deep-line);
+}
+.lbc-acp-prices .lab {
+  font-size: 18px;
+  color: var(--deep-muted);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.lbc-acp-prices .v {
+  font-family: var(--display);
+  font-size: 62px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.lbc-acp-prices .v small {
+  font-family: var(--body);
+  font-size: 21px;
+  color: var(--deep-muted);
+  margin-right: 8px;
+}
+.lbc-acp-prices .v.hl {
+  color: var(--lime);
+}
+.lbc-acp-total {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 34px;
+  margin-top: 34px;
+}
+.lbc-acp-total > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 34px 46px;
+  border-radius: 32px;
+  border: 1.5px solid var(--deep-line);
+}
+.lbc-acp-total > div.best {
+  background: var(--lime);
+  color: var(--ink);
+  border-color: var(--lime);
+}
+.lbc-acp-total .lab {
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.lbc-acp-total .sub {
+  font-size: 19px;
+  color: var(--deep-muted);
+  margin-top: 6px;
+}
+.lbc-acp-total .amt {
+  font-family: var(--display);
+  font-size: 86px;
+  line-height: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+}
+.lbc-acp-total .amt small {
+  font-family: var(--body);
+  font-size: 24px;
+  opacity: 0.7;
+}

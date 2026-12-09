@@ -21,6 +21,7 @@ import { LOCAL_BACKUP_IMAGES, resolveCases } from "./cases";
 import { brlNumber, brlShort, fmtDate, parseBrl, pricing, round2, validity } from "./format";
 import { usePrintPdf } from "./usePrintPdf";
 import EditText from "./EditText";
+import { PROPOSAL_EXTRAS } from "./extras";
 
 /** Tamanho fixo de cada slide. A tela e o PDF usam o mesmo quadro. */
 const SLIDE_W = 1920;
@@ -87,6 +88,8 @@ export default function ProposalView({
   // Mesma taxa da Kiwify (e da Direção): R$ 5.000 → 12x de R$ 517,12, cortando nos centavos.
   const cardInstallment = Math.floor(round2(price.total * DIRECAO_CARD_RATE_12X * 100)) / 100;
   const valid = validity(p.valid_until);
+  // Slides próprios de uma proposta (pelo slug), antes de "Como começamos".
+  const extras = PROPOSAL_EXTRAS[p.slug];
 
   /** Texto editável no modo de edição; texto puro na apresentação. */
   const txt = (field: TextField, shown: string, placeholder: string) =>
@@ -118,6 +121,7 @@ export default function ProposalView({
     { id: "entregaveis", label: "O que você recebe" },
     ...extraChapters,
     ...(hidePrice ? [] : [{ id: "investimento", label: "Investimento" }]),
+    ...(extras?.chapters ?? []),
     { id: "proximos-passos", label: "Próximos passos" },
   ];
 
@@ -750,6 +754,8 @@ export default function ProposalView({
         </div>
       </Slide>
       )}
+
+      {extras?.slides()}
 
       {/* PRÓXIMOS PASSOS */}
       <Slide id="proximos-passos" chap="proximos-passos" tone="lime">
