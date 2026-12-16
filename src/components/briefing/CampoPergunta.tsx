@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import {
   EIXOS,
@@ -13,7 +13,6 @@ import {
   type Respostas,
   type Valor,
 } from "@/lib/briefing";
-import { DitarResposta, podeGravar } from "./DitarResposta";
 
 export type Mudar = (chave: string, v: Valor | ((atual: Respostas) => Valor)) => void;
 
@@ -43,18 +42,6 @@ export function CampoPergunta({
           placeholder={p.placeholder ?? "Escreva aqui"}
           onChange={(v) => mudar(p.id, v)}
           foco
-          rodape={
-            p.audio && podeGravar() ? (
-              <DitarResposta
-                slug={slug}
-                pergunta={p.id}
-                onOcupado={onOcupado}
-                onTexto={(t) =>
-                  mudar(p.id, (atual) => [txt(atual, p.id).trim(), t].filter(Boolean).join("\n\n"))
-                }
-              />
-            ) : undefined
-          }
         />
       )}
       {p.tipo === "linha" && (
@@ -170,7 +157,6 @@ function AreaTexto({
   placeholder,
   onChange,
   foco,
-  rodape,
   baixo,
 }: {
   rotulo: string;
@@ -178,7 +164,6 @@ function AreaTexto({
   placeholder: string;
   onChange: (v: string) => void;
   foco?: boolean;
-  rodape?: ReactNode;
   baixo?: boolean;
 }) {
   const ref = useRef<HTMLTextAreaElement>(null);
@@ -200,7 +185,6 @@ function AreaTexto({
         onChange={(e) => onChange(e.target.value)}
         className={`${CAMPO} block resize-none overflow-hidden px-5 py-4 ${baixo ? "min-h-[104px]" : "min-h-[176px]"}`}
       />
-      {rodape && <div className="px-2 pb-2">{rodape}</div>}
     </div>
   );
 }

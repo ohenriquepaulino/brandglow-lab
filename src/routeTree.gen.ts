@@ -43,7 +43,6 @@ import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe
 import { Route as PSlugRouteImport } from './routes/p.$slug'
 import { Route as VSlugRouteImport } from './routes/v.$slug'
 import { Route as ApiPublicBriefingRouteImport } from './routes/api/public/briefing'
-import { Route as ApiPublicBriefingAudioRouteImport } from './routes/api/public/briefing-audio'
 import { Route as ApiPublicClientesRouteImport } from './routes/api/public/clientes'
 import { Route as ApiPublicPropostaRouteImport } from './routes/api/public/proposta'
 import { Route as ApiPublicPropostaAvulsaRouteImport } from './routes/api/public/proposta-avulsa'
@@ -239,11 +238,6 @@ const ApiPublicBriefingRoute = ApiPublicBriefingRouteImport.update({
   path: '/api/public/briefing',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicBriefingAudioRoute = ApiPublicBriefingAudioRouteImport.update({
-  id: '/api/public/briefing-audio',
-  path: '/api/public/briefing-audio',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicClientesRoute = ApiPublicClientesRouteImport.update({
   id: '/api/public/clientes',
   path: '/api/public/clientes',
@@ -407,7 +401,6 @@ export interface FileRoutesByFullPath {
   '/clientes/': typeof ClientesIndexRoute
   '/crm/': typeof CrmIndexRoute
   '/api/public/briefing': typeof ApiPublicBriefingRoute
-  '/api/public/briefing-audio': typeof ApiPublicBriefingAudioRoute
   '/api/public/clientes': typeof ApiPublicClientesRoute
   '/api/public/proposta': typeof ApiPublicPropostaRoute
   '/api/public/proposta-avulsa': typeof ApiPublicPropostaAvulsaRoute
@@ -466,7 +459,6 @@ export interface FileRoutesByTo {
   '/clientes': typeof ClientesIndexRoute
   '/crm': typeof CrmIndexRoute
   '/api/public/briefing': typeof ApiPublicBriefingRoute
-  '/api/public/briefing-audio': typeof ApiPublicBriefingAudioRoute
   '/api/public/clientes': typeof ApiPublicClientesRoute
   '/api/public/proposta': typeof ApiPublicPropostaRoute
   '/api/public/proposta-avulsa': typeof ApiPublicPropostaAvulsaRoute
@@ -528,7 +520,6 @@ export interface FileRoutesById {
   '/clientes/': typeof ClientesIndexRoute
   '/crm/': typeof CrmIndexRoute
   '/api/public/briefing': typeof ApiPublicBriefingRoute
-  '/api/public/briefing-audio': typeof ApiPublicBriefingAudioRoute
   '/api/public/clientes': typeof ApiPublicClientesRoute
   '/api/public/proposta': typeof ApiPublicPropostaRoute
   '/api/public/proposta-avulsa': typeof ApiPublicPropostaAvulsaRoute
@@ -591,7 +582,6 @@ export interface FileRouteTypes {
     | '/clientes/'
     | '/crm/'
     | '/api/public/briefing'
-    | '/api/public/briefing-audio'
     | '/api/public/clientes'
     | '/api/public/proposta'
     | '/api/public/proposta-avulsa'
@@ -650,7 +640,6 @@ export interface FileRouteTypes {
     | '/clientes'
     | '/crm'
     | '/api/public/briefing'
-    | '/api/public/briefing-audio'
     | '/api/public/clientes'
     | '/api/public/proposta'
     | '/api/public/proposta-avulsa'
@@ -711,7 +700,6 @@ export interface FileRouteTypes {
     | '/clientes/'
     | '/crm/'
     | '/api/public/briefing'
-    | '/api/public/briefing-audio'
     | '/api/public/clientes'
     | '/api/public/proposta'
     | '/api/public/proposta-avulsa'
@@ -762,7 +750,6 @@ export interface RootRouteChildren {
   VSlugRoute: typeof VSlugRoute
   CasesIndexRoute: typeof CasesIndexRoute
   ApiPublicBriefingRoute: typeof ApiPublicBriefingRoute
-  ApiPublicBriefingAudioRoute: typeof ApiPublicBriefingAudioRoute
   ApiPublicClientesRoute: typeof ApiPublicClientesRoute
   ApiPublicPropostaRoute: typeof ApiPublicPropostaRoute
   ApiPublicPropostaAvulsaRoute: typeof ApiPublicPropostaAvulsaRoute
@@ -1027,13 +1014,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicBriefingRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/briefing-audio': {
-      id: '/api/public/briefing-audio'
-      path: '/api/public/briefing-audio'
-      fullPath: '/api/public/briefing-audio'
-      preLoaderRoute: typeof ApiPublicBriefingAudioRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/clientes': {
       id: '/api/public/clientes'
       path: '/api/public/clientes'
@@ -1273,7 +1253,6 @@ const rootRouteChildren: RootRouteChildren = {
   VSlugRoute: VSlugRoute,
   CasesIndexRoute: CasesIndexRoute,
   ApiPublicBriefingRoute: ApiPublicBriefingRoute,
-  ApiPublicBriefingAudioRoute: ApiPublicBriefingAudioRoute,
   ApiPublicClientesRoute: ApiPublicClientesRoute,
   ApiPublicPropostaRoute: ApiPublicPropostaRoute,
   ApiPublicPropostaAvulsaRoute: ApiPublicPropostaAvulsaRoute,

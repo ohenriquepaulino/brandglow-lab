@@ -55,7 +55,6 @@ export type Pergunta = {
   max?: number;
   /** Depois de marcar, escolher as 3 principais: chave `${id}_top`. */
   top3?: boolean;
-  audio?: boolean;
   /** Aceita imagens: chave `${id}_img`. */
   imagens?: string;
 };
@@ -148,7 +147,6 @@ export const PERGUNTAS: Pergunta[] = [
     id: "comeco",
     bloco: 0,
     tipo: "texto",
-    audio: true,
     titulo: "Como esse negócio começou?",
     apoio:
       "O que aconteceu, na sua vida ou no mercado, que fez você dar esse passo? Se tiver uma história pessoal por trás, queremos ouvir.",
@@ -200,7 +198,6 @@ export const PERGUNTAS: Pergunta[] = [
     id: "processo",
     bloco: 1,
     tipo: "texto",
-    audio: true,
     titulo: "Como funciona o trabalho com um cliente, do começo ao fim?",
     apoio: "Como ele chega, como é o primeiro contato, o que acontece durante e como termina.",
   },
@@ -280,7 +277,6 @@ export const PERGUNTAS: Pergunta[] = [
     id: "cliente_ideal",
     bloco: 3,
     tipo: "texto",
-    audio: true,
     titulo: "Descreva o cliente que você mais gosta de atender.",
     apoio:
       "Pense em alguém real que você já atendeu. Como é essa pessoa? O que ela valoriza? O que tornou a relação boa?",
@@ -311,7 +307,6 @@ export const PERGUNTAS: Pergunta[] = [
     id: "cliente_ruim",
     bloco: 3,
     tipo: "texto",
-    audio: true,
     titulo: "Conte um atendimento que deu errado ou te desgastou.",
     apoio: "O que aconteceu, e o que você aprendeu com isso? Não precisa citar nomes.",
   },
@@ -497,7 +492,6 @@ export const PERGUNTAS: Pergunta[] = [
     id: "livre",
     bloco: 6,
     tipo: "texto",
-    audio: true,
     titulo: "O que você ainda não disse, e sente que é importante?",
     apoio: "Qualquer coisa que não coube nas perguntas anteriores.",
     placeholder: "Fique à vontade.",
