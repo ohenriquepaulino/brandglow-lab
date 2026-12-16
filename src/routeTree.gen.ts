@@ -17,6 +17,7 @@ import { Route as ArquitetosRouteImport } from './routes/arquitetos'
 import { Route as BuscaRouteImport } from './routes/busca'
 import { Route as CentralRouteImport } from './routes/central'
 import { Route as CheckupRouteImport } from './routes/checkup'
+import { Route as ClientesRouteImport } from './routes/clientes'
 import { Route as CrmRouteImport } from './routes/crm'
 import { Route as IdentidadeRouteImport } from './routes/identidade'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
@@ -24,8 +25,11 @@ import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as PropostadraRouteImport } from './routes/propostadra'
 import { Route as TksRouteImport } from './routes/tks'
 import { Route as WhatsappRouteImport } from './routes/whatsapp'
+import { Route as BriefingSlugRouteImport } from './routes/briefing.$slug'
 import { Route as CasesIndexRouteImport } from './routes/cases.index'
 import { Route as CasesSlugRouteImport } from './routes/cases.$slug'
+import { Route as ClientesIndexRouteImport } from './routes/clientes.index'
+import { Route as ClientesIdRouteImport } from './routes/clientes.$id'
 import { Route as CrmIndexRouteImport } from './routes/crm.index'
 import { Route as CrmAbRouteImport } from './routes/crm.ab'
 import { Route as CrmConselheiroRouteImport } from './routes/crm.conselheiro'
@@ -38,6 +42,9 @@ import { Route as CrmWhatsappRouteImport } from './routes/crm.whatsapp'
 import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
 import { Route as PSlugRouteImport } from './routes/p.$slug'
 import { Route as VSlugRouteImport } from './routes/v.$slug'
+import { Route as ApiPublicBriefingRouteImport } from './routes/api/public/briefing'
+import { Route as ApiPublicBriefingAudioRouteImport } from './routes/api/public/briefing-audio'
+import { Route as ApiPublicClientesRouteImport } from './routes/api/public/clientes'
 import { Route as ApiPublicPropostaRouteImport } from './routes/api/public/proposta'
 import { Route as ApiPublicPropostaAvulsaRouteImport } from './routes/api/public/proposta-avulsa'
 import { Route as CrmPropostasIndexRouteImport } from './routes/crm.propostas.index'
@@ -102,6 +109,11 @@ const CheckupRoute = CheckupRouteImport.update({
   path: '/checkup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ClientesRoute = ClientesRouteImport.update({
+  id: '/clientes',
+  path: '/clientes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CrmRoute = CrmRouteImport.update({
   id: '/crm',
   path: '/crm',
@@ -137,6 +149,11 @@ const WhatsappRoute = WhatsappRouteImport.update({
   path: '/whatsapp',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BriefingSlugRoute = BriefingSlugRouteImport.update({
+  id: '/briefing/$slug',
+  path: '/briefing/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CasesIndexRoute = CasesIndexRouteImport.update({
   id: '/cases/',
   path: '/cases/',
@@ -146,6 +163,16 @@ const CasesSlugRoute = CasesSlugRouteImport.update({
   id: '/cases/$slug',
   path: '/cases/$slug',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ClientesIndexRoute = ClientesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ClientesRoute,
+} as any)
+const ClientesIdRoute = ClientesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ClientesRoute,
 } as any)
 const CrmIndexRoute = CrmIndexRouteImport.update({
   id: '/',
@@ -205,6 +232,21 @@ const PSlugRoute = PSlugRouteImport.update({
 const VSlugRoute = VSlugRouteImport.update({
   id: '/v/$slug',
   path: '/v/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBriefingRoute = ApiPublicBriefingRouteImport.update({
+  id: '/api/public/briefing',
+  path: '/api/public/briefing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBriefingAudioRoute = ApiPublicBriefingAudioRouteImport.update({
+  id: '/api/public/briefing-audio',
+  path: '/api/public/briefing-audio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicClientesRoute = ApiPublicClientesRouteImport.update({
+  id: '/api/public/clientes',
+  path: '/api/public/clientes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicPropostaRoute = ApiPublicPropostaRouteImport.update({
@@ -339,6 +381,7 @@ export interface FileRoutesByFullPath {
   '/busca': typeof BuscaRoute
   '/central': typeof CentralRoute
   '/checkup': typeof CheckupRoute
+  '/clientes': typeof ClientesRouteWithChildren
   '/crm': typeof CrmRouteWithChildren
   '/identidade': typeof IdentidadeRoute
   '/obrigado': typeof ObrigadoRoute
@@ -346,7 +389,9 @@ export interface FileRoutesByFullPath {
   '/propostadra': typeof PropostadraRoute
   '/tks': typeof TksRoute
   '/whatsapp': typeof WhatsappRoute
+  '/briefing/$slug': typeof BriefingSlugRoute
   '/cases/$slug': typeof CasesSlugRoute
+  '/clientes/$id': typeof ClientesIdRoute
   '/crm/ab': typeof CrmAbRoute
   '/crm/conselheiro': typeof CrmConselheiroRoute
   '/crm/dashboard': typeof CrmDashboardRoute
@@ -359,7 +404,11 @@ export interface FileRoutesByFullPath {
   '/p/$slug': typeof PSlugRoute
   '/v/$slug': typeof VSlugRoute
   '/cases/': typeof CasesIndexRoute
+  '/clientes/': typeof ClientesIndexRoute
   '/crm/': typeof CrmIndexRoute
+  '/api/public/briefing': typeof ApiPublicBriefingRoute
+  '/api/public/briefing-audio': typeof ApiPublicBriefingAudioRoute
+  '/api/public/clientes': typeof ApiPublicClientesRoute
   '/api/public/proposta': typeof ApiPublicPropostaRoute
   '/api/public/proposta-avulsa': typeof ApiPublicPropostaAvulsaRoute
   '/crm/propostas/$id': typeof CrmPropostasIdRoute
@@ -399,7 +448,9 @@ export interface FileRoutesByTo {
   '/propostadra': typeof PropostadraRoute
   '/tks': typeof TksRoute
   '/whatsapp': typeof WhatsappRoute
+  '/briefing/$slug': typeof BriefingSlugRoute
   '/cases/$slug': typeof CasesSlugRoute
+  '/clientes/$id': typeof ClientesIdRoute
   '/crm/ab': typeof CrmAbRoute
   '/crm/conselheiro': typeof CrmConselheiroRoute
   '/crm/dashboard': typeof CrmDashboardRoute
@@ -412,7 +463,11 @@ export interface FileRoutesByTo {
   '/p/$slug': typeof PSlugRoute
   '/v/$slug': typeof VSlugRoute
   '/cases': typeof CasesIndexRoute
+  '/clientes': typeof ClientesIndexRoute
   '/crm': typeof CrmIndexRoute
+  '/api/public/briefing': typeof ApiPublicBriefingRoute
+  '/api/public/briefing-audio': typeof ApiPublicBriefingAudioRoute
+  '/api/public/clientes': typeof ApiPublicClientesRoute
   '/api/public/proposta': typeof ApiPublicPropostaRoute
   '/api/public/proposta-avulsa': typeof ApiPublicPropostaAvulsaRoute
   '/crm/propostas/$id': typeof CrmPropostasIdRoute
@@ -447,6 +502,7 @@ export interface FileRoutesById {
   '/busca': typeof BuscaRoute
   '/central': typeof CentralRoute
   '/checkup': typeof CheckupRoute
+  '/clientes': typeof ClientesRouteWithChildren
   '/crm': typeof CrmRouteWithChildren
   '/identidade': typeof IdentidadeRoute
   '/obrigado': typeof ObrigadoRoute
@@ -454,7 +510,9 @@ export interface FileRoutesById {
   '/propostadra': typeof PropostadraRoute
   '/tks': typeof TksRoute
   '/whatsapp': typeof WhatsappRoute
+  '/briefing/$slug': typeof BriefingSlugRoute
   '/cases/$slug': typeof CasesSlugRoute
+  '/clientes/$id': typeof ClientesIdRoute
   '/crm/ab': typeof CrmAbRoute
   '/crm/conselheiro': typeof CrmConselheiroRoute
   '/crm/dashboard': typeof CrmDashboardRoute
@@ -467,7 +525,11 @@ export interface FileRoutesById {
   '/p/$slug': typeof PSlugRoute
   '/v/$slug': typeof VSlugRoute
   '/cases/': typeof CasesIndexRoute
+  '/clientes/': typeof ClientesIndexRoute
   '/crm/': typeof CrmIndexRoute
+  '/api/public/briefing': typeof ApiPublicBriefingRoute
+  '/api/public/briefing-audio': typeof ApiPublicBriefingAudioRoute
+  '/api/public/clientes': typeof ApiPublicClientesRoute
   '/api/public/proposta': typeof ApiPublicPropostaRoute
   '/api/public/proposta-avulsa': typeof ApiPublicPropostaAvulsaRoute
   '/crm/propostas/$id': typeof CrmPropostasIdRoute
@@ -503,6 +565,7 @@ export interface FileRouteTypes {
     | '/busca'
     | '/central'
     | '/checkup'
+    | '/clientes'
     | '/crm'
     | '/identidade'
     | '/obrigado'
@@ -510,7 +573,9 @@ export interface FileRouteTypes {
     | '/propostadra'
     | '/tks'
     | '/whatsapp'
+    | '/briefing/$slug'
     | '/cases/$slug'
+    | '/clientes/$id'
     | '/crm/ab'
     | '/crm/conselheiro'
     | '/crm/dashboard'
@@ -523,7 +588,11 @@ export interface FileRouteTypes {
     | '/p/$slug'
     | '/v/$slug'
     | '/cases/'
+    | '/clientes/'
     | '/crm/'
+    | '/api/public/briefing'
+    | '/api/public/briefing-audio'
+    | '/api/public/clientes'
     | '/api/public/proposta'
     | '/api/public/proposta-avulsa'
     | '/crm/propostas/$id'
@@ -563,7 +632,9 @@ export interface FileRouteTypes {
     | '/propostadra'
     | '/tks'
     | '/whatsapp'
+    | '/briefing/$slug'
     | '/cases/$slug'
+    | '/clientes/$id'
     | '/crm/ab'
     | '/crm/conselheiro'
     | '/crm/dashboard'
@@ -576,7 +647,11 @@ export interface FileRouteTypes {
     | '/p/$slug'
     | '/v/$slug'
     | '/cases'
+    | '/clientes'
     | '/crm'
+    | '/api/public/briefing'
+    | '/api/public/briefing-audio'
+    | '/api/public/clientes'
     | '/api/public/proposta'
     | '/api/public/proposta-avulsa'
     | '/crm/propostas/$id'
@@ -610,6 +685,7 @@ export interface FileRouteTypes {
     | '/busca'
     | '/central'
     | '/checkup'
+    | '/clientes'
     | '/crm'
     | '/identidade'
     | '/obrigado'
@@ -617,7 +693,9 @@ export interface FileRouteTypes {
     | '/propostadra'
     | '/tks'
     | '/whatsapp'
+    | '/briefing/$slug'
     | '/cases/$slug'
+    | '/clientes/$id'
     | '/crm/ab'
     | '/crm/conselheiro'
     | '/crm/dashboard'
@@ -630,7 +708,11 @@ export interface FileRouteTypes {
     | '/p/$slug'
     | '/v/$slug'
     | '/cases/'
+    | '/clientes/'
     | '/crm/'
+    | '/api/public/briefing'
+    | '/api/public/briefing-audio'
+    | '/api/public/clientes'
     | '/api/public/proposta'
     | '/api/public/proposta-avulsa'
     | '/crm/propostas/$id'
@@ -665,6 +747,7 @@ export interface RootRouteChildren {
   BuscaRoute: typeof BuscaRoute
   CentralRoute: typeof CentralRoute
   CheckupRoute: typeof CheckupRoute
+  ClientesRoute: typeof ClientesRouteWithChildren
   CrmRoute: typeof CrmRouteWithChildren
   IdentidadeRoute: typeof IdentidadeRoute
   ObrigadoRoute: typeof ObrigadoRoute
@@ -672,11 +755,15 @@ export interface RootRouteChildren {
   PropostadraRoute: typeof PropostadraRoute
   TksRoute: typeof TksRoute
   WhatsappRoute: typeof WhatsappRoute
+  BriefingSlugRoute: typeof BriefingSlugRoute
   CasesSlugRoute: typeof CasesSlugRoute
   EmailUnsubscribeRoute: typeof EmailUnsubscribeRoute
   PSlugRoute: typeof PSlugRoute
   VSlugRoute: typeof VSlugRoute
   CasesIndexRoute: typeof CasesIndexRoute
+  ApiPublicBriefingRoute: typeof ApiPublicBriefingRoute
+  ApiPublicBriefingAudioRoute: typeof ApiPublicBriefingAudioRoute
+  ApiPublicClientesRoute: typeof ApiPublicClientesRoute
   ApiPublicPropostaRoute: typeof ApiPublicPropostaRoute
   ApiPublicPropostaAvulsaRoute: typeof ApiPublicPropostaAvulsaRoute
   LovableEmailSuppressionRoute: typeof LovableEmailSuppressionRoute
@@ -758,6 +845,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CheckupRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/clientes': {
+      id: '/clientes'
+      path: '/clientes'
+      fullPath: '/clientes'
+      preLoaderRoute: typeof ClientesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/crm': {
       id: '/crm'
       path: '/crm'
@@ -807,6 +901,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhatsappRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/briefing/$slug': {
+      id: '/briefing/$slug'
+      path: '/briefing/$slug'
+      fullPath: '/briefing/$slug'
+      preLoaderRoute: typeof BriefingSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cases/': {
       id: '/cases/'
       path: '/cases'
@@ -820,6 +921,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/cases/$slug'
       preLoaderRoute: typeof CasesSlugRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/clientes/': {
+      id: '/clientes/'
+      path: '/'
+      fullPath: '/clientes/'
+      preLoaderRoute: typeof ClientesIndexRouteImport
+      parentRoute: typeof ClientesRoute
+    }
+    '/clientes/$id': {
+      id: '/clientes/$id'
+      path: '/$id'
+      fullPath: '/clientes/$id'
+      preLoaderRoute: typeof ClientesIdRouteImport
+      parentRoute: typeof ClientesRoute
     }
     '/crm/': {
       id: '/crm/'
@@ -903,6 +1018,27 @@ declare module '@tanstack/react-router' {
       path: '/v/$slug'
       fullPath: '/v/$slug'
       preLoaderRoute: typeof VSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/briefing': {
+      id: '/api/public/briefing'
+      path: '/api/public/briefing'
+      fullPath: '/api/public/briefing'
+      preLoaderRoute: typeof ApiPublicBriefingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/briefing-audio': {
+      id: '/api/public/briefing-audio'
+      path: '/api/public/briefing-audio'
+      fullPath: '/api/public/briefing-audio'
+      preLoaderRoute: typeof ApiPublicBriefingAudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/clientes': {
+      id: '/api/public/clientes'
+      path: '/api/public/clientes'
+      fullPath: '/api/public/clientes'
+      preLoaderRoute: typeof ApiPublicClientesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/proposta': {
@@ -1069,6 +1205,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface ClientesRouteChildren {
+  ClientesIdRoute: typeof ClientesIdRoute
+  ClientesIndexRoute: typeof ClientesIndexRoute
+}
+
+const ClientesRouteChildren: ClientesRouteChildren = {
+  ClientesIdRoute: ClientesIdRoute,
+  ClientesIndexRoute: ClientesIndexRoute,
+}
+
+const ClientesRouteWithChildren = ClientesRoute._addFileChildren(
+  ClientesRouteChildren,
+)
+
 interface CrmRouteChildren {
   CrmAbRoute: typeof CrmAbRoute
   CrmConselheiroRoute: typeof CrmConselheiroRoute
@@ -1108,6 +1258,7 @@ const rootRouteChildren: RootRouteChildren = {
   BuscaRoute: BuscaRoute,
   CentralRoute: CentralRoute,
   CheckupRoute: CheckupRoute,
+  ClientesRoute: ClientesRouteWithChildren,
   CrmRoute: CrmRouteWithChildren,
   IdentidadeRoute: IdentidadeRoute,
   ObrigadoRoute: ObrigadoRoute,
@@ -1115,11 +1266,15 @@ const rootRouteChildren: RootRouteChildren = {
   PropostadraRoute: PropostadraRoute,
   TksRoute: TksRoute,
   WhatsappRoute: WhatsappRoute,
+  BriefingSlugRoute: BriefingSlugRoute,
   CasesSlugRoute: CasesSlugRoute,
   EmailUnsubscribeRoute: EmailUnsubscribeRoute,
   PSlugRoute: PSlugRoute,
   VSlugRoute: VSlugRoute,
   CasesIndexRoute: CasesIndexRoute,
+  ApiPublicBriefingRoute: ApiPublicBriefingRoute,
+  ApiPublicBriefingAudioRoute: ApiPublicBriefingAudioRoute,
+  ApiPublicClientesRoute: ApiPublicClientesRoute,
   ApiPublicPropostaRoute: ApiPublicPropostaRoute,
   ApiPublicPropostaAvulsaRoute: ApiPublicPropostaAvulsaRoute,
   LovableEmailSuppressionRoute: LovableEmailSuppressionRoute,

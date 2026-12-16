@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -164,7 +165,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+// Briefing e portal de clientes: sem pixels, GTM nem Clarity (que grava a tela).
+// As respostas e os documentos dos clientes não podem ir para ferramenta de anúncio.
+const PAGINAS_PRIVADAS = /^\/(briefing|clientes)(\/|$)/;
+
 function RootShell({ children }: { children: ReactNode }) {
+  const privada = useRouterState({ select: (s) => PAGINAS_PRIVADAS.test(s.location.pathname) });
+  if (privada) {
+    return (
+      <html lang="pt-BR" translate="no">
+        <head>
+          <HeadContent />
+        </head>
+        <body>
+          {children}
+          <Scripts />
+        </body>
+      </html>
+    );
+  }
   return (
     <html lang="pt-BR" translate="no">
       <head>
