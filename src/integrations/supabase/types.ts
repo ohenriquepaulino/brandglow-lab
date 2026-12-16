@@ -51,6 +51,48 @@ export type Database = {
         }
         Relationships: []
       }
+      briefings: {
+        Row: {
+          atualizado_em: string
+          cliente_id: string
+          criado_em: string
+          dados: NonNullable<Json>
+          enviado_em: string | null
+          id: string
+          respostas: NonNullable<Json>
+          slug: string
+        }
+        ComputedFields: never
+        Insert: {
+          atualizado_em?: string
+          cliente_id: string
+          criado_em?: string
+          dados?: NonNullable<Json>
+          enviado_em?: string | null
+          id?: string
+          respostas?: NonNullable<Json>
+          slug: string
+        }
+        Update: {
+          atualizado_em?: string
+          cliente_id?: string
+          criado_em?: string
+          dados?: NonNullable<Json>
+          enviado_em?: string | null
+          id?: string
+          respostas?: NonNullable<Json>
+          slug?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "briefings_cliente_id_fkey"
+            columns: ["cliente_id"]
+            isOneToOne: true
+            referencedRelation: "clientes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       cadencia_passos: {
         Row: {
           ativo: boolean
@@ -79,6 +121,94 @@ export type Database = {
           ordem?: number
           updated_at?: string
           video_url?: string | null
+        }
+        Relationships: []
+      }
+      cliente_arquivos: {
+        Row: {
+          caminho: string
+          cliente_id: string
+          criado_em: string
+          id: string
+          nome: string
+          tamanho: number | null
+          tipo: string
+        }
+        ComputedFields: never
+        Insert: {
+          caminho: string
+          cliente_id: string
+          criado_em?: string
+          id?: string
+          nome: string
+          tamanho?: number | null
+          tipo?: string
+        }
+        Update: {
+          caminho?: string
+          cliente_id?: string
+          criado_em?: string
+          id?: string
+          nome?: string
+          tamanho?: number | null
+          tipo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cliente_arquivos_cliente_id_fkey"
+            columns: ["cliente_id"]
+            isOneToOne: false
+            referencedRelation: "clientes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      clientes: {
+        Row: {
+          anotacoes: string | null
+          criado_em: string
+          email: string | null
+          empresa: string | null
+          etapa: string
+          id: string
+          instagram: string | null
+          links: NonNullable<Json>
+          nome: string
+          prazo: string | null
+          projeto: string | null
+          valor: number | null
+          whatsapp: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          anotacoes?: string | null
+          criado_em?: string
+          email?: string | null
+          empresa?: string | null
+          etapa?: string
+          id?: string
+          instagram?: string | null
+          links?: NonNullable<Json>
+          nome: string
+          prazo?: string | null
+          projeto?: string | null
+          valor?: number | null
+          whatsapp?: string | null
+        }
+        Update: {
+          anotacoes?: string | null
+          criado_em?: string
+          email?: string | null
+          empresa?: string | null
+          etapa?: string
+          id?: string
+          instagram?: string | null
+          links?: NonNullable<Json>
+          nome?: string
+          prazo?: string | null
+          projeto?: string | null
+          valor?: number | null
+          whatsapp?: string | null
         }
         Relationships: []
       }
@@ -861,6 +991,10 @@ export type Database = {
           visitantes: number
           visitas: number
         }[]
+      }
+      briefing_salvar: {
+        Args: { p_dados: Json; p_respostas: Json; p_slug: string }
+        Returns: boolean
       }
       delete_email: {
         Args: { message_id: number; queue_name: string }
