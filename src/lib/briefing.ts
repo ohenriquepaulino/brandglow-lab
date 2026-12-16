@@ -315,7 +315,8 @@ export const PERGUNTAS: Pergunta[] = [
     bloco: 3,
     tipo: "texto",
     titulo: "Quem você não quer como cliente?",
-    apoio: "Comportamentos, expectativas, jeito de pensar.",
+    apoio:
+      "Comportamentos, expectativas, jeito de pensar. Exemplo: quem só pergunta o preço, quer tudo para ontem e não confia no que eu recomendo.",
   },
   {
     id: "idade",
@@ -352,7 +353,8 @@ export const PERGUNTAS: Pergunta[] = [
     bloco: 4,
     tipo: "texto",
     titulo: "Se a sua empresa fosse uma pessoa, como ela seria?",
-    apoio: "Como ela fala, se veste e age numa reunião importante? O que ela jamais diria?",
+    apoio:
+      'Como ela fala, se veste e age? O que ela jamais diria? Exemplo: uma mulher de 40 anos, elegante sem exagero, que fala baixo e vai direto ao ponto. Jamais diria "é só hoje".',
   },
   {
     id: "eixos",
@@ -390,8 +392,8 @@ export const PERGUNTAS: Pergunta[] = [
     id: "defende",
     bloco: 4,
     tipo: "texto",
-    titulo: "O que a empresa defende, mesmo que isso afaste alguém?",
-    apoio: "Aquilo de que você não abre mão, mesmo sob pressão.",
+    titulo: "Quais bandeiras a sua empresa levanta?",
+    apoio: "No que você acredita e o que você defende, mesmo que isso afaste algumas pessoas.",
   },
   {
     id: "incomoda",
@@ -438,7 +440,6 @@ export const PERGUNTAS: Pergunta[] = [
     id: "admira",
     bloco: 5,
     tipo: "duplo",
-    imagens: "Se quiser, envie imagens de referência",
     titulo: "Tem alguma marca com um visual que você admira?",
     apoio: "Pode ser de qualquer setor.",
     campos: [
@@ -453,7 +454,6 @@ export const PERGUNTAS: Pergunta[] = [
     id: "nao_parecer",
     bloco: 5,
     tipo: "texto",
-    imagens: "Se quiser, envie imagens de exemplo",
     titulo: "Com qual marca você não quer parecer?",
     apoio:
       "Estilos ou elementos que não combinam com o que você quer construir. Pode incluir concorrentes.",
@@ -476,7 +476,6 @@ export const PERGUNTAS: Pergunta[] = [
     id: "espaco",
     bloco: 5,
     tipo: "texto",
-    imagens: "Se tiver fotos do espaço, envie aqui",
     titulo: "Se já existe um espaço físico, como ele é?",
     apoio: "Se não existe, pode pular.",
   },
