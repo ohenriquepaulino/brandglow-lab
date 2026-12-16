@@ -26,6 +26,7 @@ export type Database = {
           via_split: boolean
           visitante: string
         }
+        ComputedFields: never
         Insert: {
           criado_em?: string
           id?: string
@@ -60,6 +61,7 @@ export type Database = {
           updated_at: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           dia: number
@@ -87,6 +89,7 @@ export type Database = {
           modelo: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: number
           instrucoes?: string
@@ -103,17 +106,18 @@ export type Database = {
       }
       custom_proposals: {
         Row: {
-          data: Json
+          data: NonNullable<Json>
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          data?: Json
+          data?: NonNullable<Json>
           slug: string
           updated_at?: string
         }
         Update: {
-          data?: Json
+          data?: NonNullable<Json>
           slug?: string
           updated_at?: string
         }
@@ -130,6 +134,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -162,6 +167,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -190,6 +196,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -214,6 +221,7 @@ export type Database = {
           ultima_de: string
           ultima_msg_em: string
         }
+        ComputedFields: never
         Insert: {
           lead_id: string
           lido_em?: string
@@ -242,17 +250,18 @@ export type Database = {
         Row: {
           data: string
           enviado_em: string
-          itens: Json
+          itens: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           data: string
           enviado_em?: string
-          itens?: Json
+          itens?: NonNullable<Json>
         }
         Update: {
           data?: string
           enviado_em?: string
-          itens?: Json
+          itens?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -264,6 +273,7 @@ export type Database = {
           lead_id: string
           movido_em: string
         }
+        ComputedFields: never
         Insert: {
           coluna_destino: string
           coluna_origem: string
@@ -313,6 +323,7 @@ export type Database = {
           verba_marca: string | null
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           anotacoes?: string | null
           checkup?: Json | null
@@ -387,6 +398,7 @@ export type Database = {
           valid_until: string | null
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           case_slugs?: string[] | null
           cash_discount_pct?: number
@@ -443,6 +455,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -466,6 +479,7 @@ export type Database = {
           nome: string
           ordem: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -492,6 +506,7 @@ export type Database = {
           ordem: number
           titulo: string
         }
+        ComputedFields: never
         Insert: {
           concluida?: boolean
           created_at?: string
@@ -540,6 +555,7 @@ export type Database = {
           sessao_id: string
           tipo: string
         }
+        ComputedFields: never
         Insert: {
           criado_em?: string
           de_seg?: number | null
@@ -576,6 +592,7 @@ export type Database = {
           slug: string
           video_id: string
         }
+        ComputedFields: never
         Insert: {
           aberto?: boolean
           criado_em?: string
@@ -630,6 +647,7 @@ export type Database = {
           visitante: string
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           assistidos?: number[]
           chegou_ao_fim?: boolean
@@ -692,6 +710,7 @@ export type Database = {
           titulo: string
           youtube_id: string
         }
+        ComputedFields: never
         Insert: {
           criado_em?: string
           duracao_seg?: number | null
@@ -729,6 +748,7 @@ export type Database = {
           webhook_registrado: boolean
           webhook_token: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           atraso_segundos?: number
@@ -780,6 +800,7 @@ export type Database = {
           telefone: string
           tipo: string
         }
+        ComputedFields: never
         Insert: {
           criado_em?: string
           enviar_em?: string
@@ -845,7 +866,10 @@ export type Database = {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
